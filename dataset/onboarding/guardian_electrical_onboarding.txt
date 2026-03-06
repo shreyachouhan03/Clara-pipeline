@@ -1,0 +1,14 @@
+Onboarding: What are Guardian Electrical's business hours?
+Client: Monday through Friday, 7am to 6pm Mountain Standard Time. 
+We don't observe daylight saving, so it's always MST.
+Onboarding: Emergency routing?
+Client: Primary is our operations line: 602-555-0211. 
+If busy or no answer after 45 seconds, escalate to Sarah Chen personally at 602-555-0199.
+Onboarding: Any ServiceTrade constraints?
+Client: For emergencies, go ahead and create the job in ServiceTrade automatically. 
+For non-emergency after-hours, just take a message — don't create jobs.
+Onboarding: Transfer fail message?
+Client: Say that our emergency response team has been notified and will contact them 
+within 20 minutes.
+Onboarding: Office address?
+Client: 875 North Industrial Parkway, Phoenix, AZ 85021.

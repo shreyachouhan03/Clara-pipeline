@@ -1,0 +1,11 @@
+Sales Rep: Hi, thanks for meeting today. Can you introduce your company?
+Client: Pacific Alarm Systems, based in Seattle. I'm Tom Rivera, founder.
+We install and monitor fire and security alarm systems for commercial properties.
+Sales Rep: Tell me about your call challenges.
+Client: Alarm activations need immediate response. We also get a lot of 
+test calls and false alarms that clog up our lines.
+Sales Rep: How do you differentiate real emergencies from false alarms?
+Client: If the property is occupied and the alarm is active, it's real.
+If it's a scheduled test, it's logged but not urgent.
+Sales Rep: What do you currently use for job management?
+Client: We're evaluating ServiceTrade. Not fully on it yet.

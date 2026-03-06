@@ -1,0 +1,12 @@
+Sales Rep: Hi, thanks for joining us today. Can you tell me about your business?
+Client: Sure, I'm John Smith from Acme Fire Protection. We do fire suppression systems, 
+sprinkler installation and maintenance, and fire alarm monitoring for commercial clients 
+in the Dallas area.
+Sales Rep: What's your biggest pain point with incoming calls right now?
+Client: We get emergency calls at all hours. Our admin can't handle the volume, 
+and after hours calls go to voicemail. We lose jobs that way.
+Sales Rep: What counts as an emergency for you?
+Client: Active sprinkler discharge, fire alarm activation, anything that's actively going off.
+Sales Rep: And where are you located?
+Client: We're at 1450 Commerce Drive, Dallas, Texas. We're open Monday through Friday.
+Sales Rep: This is where Clara can really help you — routing those emergency calls 24/7.

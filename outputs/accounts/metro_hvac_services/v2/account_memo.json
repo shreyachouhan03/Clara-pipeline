@@ -1,0 +1,48 @@
+{
+  "account_id": "metro_hvac_services",
+  "company_name": null,
+  "business_hours": {
+    "days": [
+      "Monday",
+      "Saturday"
+    ],
+    "start": "7am",
+    "end": "7pm",
+    "timezone": "America/New_York"
+  },
+  "office_address": null,
+  "services_supported": [
+    "hvac",
+    "inspection",
+    "maintenance"
+  ],
+  "emergency_definition": [
+    "emergency"
+  ],
+  "emergency_routing_rules": {
+    "primary_contact": "312-555-0155",
+    "order": [],
+    "fallback": null
+  },
+  "non_emergency_routing_rules": {
+    "description": null,
+    "actions": []
+  },
+  "call_transfer_rules": {
+    "timeout_seconds": null,
+    "retries": null,
+    "message_on_fail": null
+  },
+  "integration_constraints": [
+    "Don't schedule inspections automatically"
+  ],
+  "after_hours_flow_summary": null,
+  "office_hours_flow_summary": null,
+  "questions_or_unknowns": [],
+  "notes": "Extracted via rule-based pipeline.",
+  "_extraction_method": "rule_based",
+  "_version": "v2",
+  "_call_type": "onboarding",
+  "_created_at": "2026-03-06T10:54:02.913461Z",
+  "_updated_at": "2026-03-06T10:54:02.915128Z"
+}

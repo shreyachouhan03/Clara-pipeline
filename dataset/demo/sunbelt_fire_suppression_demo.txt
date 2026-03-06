@@ -1,0 +1,9 @@
+Sales Rep: Good afternoon! Tell me about Sunbelt Fire Suppression.
+Client: We're based in Atlanta, Georgia. Lisa Johnson here, VP of operations.
+We do kitchen suppression systems for restaurants, commercial fire suppression,
+and we also handle Ansul system maintenance.
+Sales Rep: What's your current call handling like?
+Client: Our office manager handles everything. When she's out, chaos happens.
+Sales Rep: What situations do customers call about urgently?
+Client: Suppression system discharge, kitchen fires, system malfunctions during service.
+Restaurant clients are especially nervous about system failures during dinner rush.

@@ -1,0 +1,45 @@
+services:
+  n8n:
+    image: n8nio/n8n:latest
+    container_name: clara-n8n
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_BASIC_AUTH_ACTIVE=true
+      - N8N_BASIC_AUTH_USER=admin
+      - N8N_BASIC_AUTH_PASSWORD=claraadmin
+      - N8N_HOST=localhost
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - WEBHOOK_URL=http://localhost:5678/
+      - EXECUTIONS_PROCESS=main
+      - NODE_FUNCTION_ALLOW_BUILTIN=*
+      - NODE_FUNCTION_ALLOW_EXTERNAL=*
+    volumes:
+      - n8n_data:/home/node/.n8n
+
+  python-api:
+    image: python:3.11-slim
+    container_name: clara-python-api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - GROQ_API_KEY=${GROQ_API_KEY:-}
+      - LLM_BACKEND=${LLM_BACKEND:-rule_based}
+      - OUTPUTS_DIR=/app/outputs/accounts
+      - DATASET_DIR=/app/dataset
+    volumes:
+      - ./:/app
+    working_dir: /app
+    command: >
+      sh -c "pip install requests --quiet && python3 /app/scripts/api_server.py 2>&1"
+
+volumes:
+  n8n_data:
+    driver: local
+
+networks:
+  default:
+    name: clara-network

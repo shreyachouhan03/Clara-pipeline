@@ -1,0 +1,50 @@
+{
+  "account_id": "pacific_alarm_systems",
+  "company_name": "Tom Rivera, founder.\nWe install and monit",
+  "business_hours": {
+    "days": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday"
+    ],
+    "start": "8am",
+    "end": "5pm",
+    "timezone": "America/New_York"
+  },
+  "office_address": "2200 First Avenue South, Suite",
+  "services_supported": [
+    "alarm",
+    "monitoring"
+  ],
+  "emergency_definition": [
+    "emergency"
+  ],
+  "emergency_routing_rules": {
+    "primary_contact": "206-555-0133",
+    "order": [],
+    "fallback": null
+  },
+  "non_emergency_routing_rules": {
+    "description": null,
+    "actions": []
+  },
+  "call_transfer_rules": {
+    "timeout_seconds": null,
+    "retries": null,
+    "message_on_fail": null
+  },
+  "integration_constraints": [
+    "Do not create tickets for scheduled tests"
+  ],
+  "after_hours_flow_summary": null,
+  "office_hours_flow_summary": null,
+  "questions_or_unknowns": [],
+  "notes": "Extracted via rule-based pipeline.",
+  "_extraction_method": "rule_based",
+  "_version": "v2",
+  "_call_type": "onboarding",
+  "_created_at": "2026-03-06T10:54:02.917313Z",
+  "_updated_at": "2026-03-06T10:54:02.919253Z"
+}

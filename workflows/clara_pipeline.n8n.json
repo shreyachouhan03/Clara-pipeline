@@ -1,0 +1,267 @@
+{
+  "name": "Clara Answers - Demo + Onboarding Pipeline",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "start-webhook-demo",
+      "name": "Pipeline A: Demo Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [240, 200],
+      "webhookId": "clara-demo-ingest",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "clara/demo",
+        "responseMode": "responseNode",
+        "options": {}
+      }
+    },
+    {
+      "parameters": {},
+      "id": "start-webhook-onboarding",
+      "name": "Pipeline B: Onboarding Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [240, 500],
+      "webhookId": "clara-onboarding-ingest",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "clara/onboarding",
+        "responseMode": "responseNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "demo-extract-memo",
+      "name": "Extract Account Memo (Demo → v1)",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [500, 200],
+      "parameters": {
+        "command": "cd /app && python3 scripts/extract_memo.py \"{{ $json.transcript_path }}\" --type demo --account-id \"{{ $json.account_id }}\""
+      }
+    },
+    {
+      "id": "demo-generate-spec",
+      "name": "Generate Agent Spec v1",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [760, 200],
+      "parameters": {
+        "command": "cd /app && python3 scripts/generate_agent_spec.py \"{{ $json.account_id }}\" --version v1"
+      }
+    },
+    {
+      "id": "demo-read-memo",
+      "name": "Read v1 Memo JSON",
+      "type": "n8n-nodes-base.readBinaryFile",
+      "typeVersion": 1,
+      "position": [1020, 200],
+      "parameters": {
+        "filePath": "/app/outputs/accounts/{{ $json.account_id }}/v1/account_memo.json"
+      }
+    },
+    {
+      "id": "demo-read-spec",
+      "name": "Read v1 Agent Spec JSON",
+      "type": "n8n-nodes-base.readBinaryFile",
+      "typeVersion": 1,
+      "position": [1020, 280],
+      "parameters": {
+        "filePath": "/app/outputs/accounts/{{ $json.account_id }}/v1/agent_spec.json"
+      }
+    },
+    {
+      "id": "demo-create-tracker-item",
+      "name": "Create Task Tracker Item",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 3,
+      "position": [1280, 200],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.TASK_TRACKER_WEBHOOK_URL }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {"name": "Content-Type", "value": "application/json"},
+            {"name": "Authorization", "value": "Bearer {{ $env.TASK_TRACKER_API_KEY }}"}
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {"name": "name", "value": "Clara Agent Setup: {{ $node['Extract Account Memo (Demo → v1)'].json.company_name }}"},
+            {"name": "notes", "value": "v1 agent spec generated from demo call. Account ID: {{ $json.account_id }}. Questions: {{ $node['Extract Account Memo (Demo → v1)'].json.questions_or_unknowns }}"},
+            {"name": "due_on", "value": "{{ $now.plus(7, 'days').toFormat('yyyy-MM-dd') }}"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "demo-respond",
+      "name": "Respond Demo Success",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [1540, 200],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={ \"status\": \"success\", \"pipeline\": \"A\", \"account_id\": \"{{ $json.account_id }}\", \"version\": \"v1\", \"message\": \"Demo memo and agent spec v1 generated\" }"
+      }
+    },
+    {
+      "id": "onboarding-extract-memo",
+      "name": "Extract Account Memo (Onboarding → v2)",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [500, 500],
+      "parameters": {
+        "command": "cd /app && python3 scripts/extract_memo.py \"{{ $json.transcript_path }}\" --type onboarding --account-id \"{{ $json.account_id }}\""
+      }
+    },
+    {
+      "id": "onboarding-generate-spec",
+      "name": "Generate Agent Spec v2",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [760, 500],
+      "parameters": {
+        "command": "cd /app && python3 scripts/generate_agent_spec.py \"{{ $json.account_id }}\" --version v2"
+      }
+    },
+    {
+      "id": "onboarding-generate-changelog",
+      "name": "Generate Changelog v1→v2",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [1020, 500],
+      "parameters": {
+        "command": "cd /app && python3 scripts/generate_changelog.py --account-id \"{{ $json.account_id }}\""
+      }
+    },
+    {
+      "id": "onboarding-read-changelog",
+      "name": "Read Changelog",
+      "type": "n8n-nodes-base.readBinaryFile",
+      "typeVersion": 1,
+      "position": [1280, 500],
+      "parameters": {
+        "filePath": "/app/outputs/accounts/{{ $json.account_id }}/v2/changelog.json"
+      }
+    },
+    {
+      "id": "onboarding-respond",
+      "name": "Respond Onboarding Success",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [1540, 500],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={ \"status\": \"success\", \"pipeline\": \"B\", \"account_id\": \"{{ $json.account_id }}\", \"version\": \"v2\", \"message\": \"Onboarding memo merged, agent spec v2 and changelog generated\" }"
+      }
+    },
+    {
+      "id": "batch-trigger",
+      "name": "Batch: Cron / Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 800],
+      "parameters": {}
+    },
+    {
+      "id": "batch-run",
+      "name": "Run Batch Pipeline",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [500, 800],
+      "parameters": {
+        "command": "cd /app && python3 scripts/batch_process.py --dataset-dir /app/dataset 2>&1"
+      }
+    },
+    {
+      "id": "batch-generate-changelogs",
+      "name": "Generate All Changelogs",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [760, 800],
+      "parameters": {
+        "command": "cd /app && python3 scripts/generate_changelog.py 2>&1"
+      }
+    },
+    {
+      "id": "batch-respond",
+      "name": "Log Batch Result",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [1020, 800],
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "status",
+              "value": "batch_complete"
+            },
+            {
+              "name": "output",
+              "value": "={{ $node['Run Batch Pipeline'].json.stdout }}"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Pipeline A: Demo Webhook": {
+      "main": [[{"node": "Extract Account Memo (Demo → v1)", "type": "main", "index": 0}]]
+    },
+    "Extract Account Memo (Demo → v1)": {
+      "main": [[{"node": "Generate Agent Spec v1", "type": "main", "index": 0}]]
+    },
+    "Generate Agent Spec v1": {
+      "main": [[{"node": "Read v1 Memo JSON", "type": "main", "index": 0}]]
+    },
+    "Read v1 Memo JSON": {
+      "main": [[{"node": "Create Task Tracker Item", "type": "main", "index": 0}]]
+    },
+    "Create Task Tracker Item": {
+      "main": [[{"node": "Respond Demo Success", "type": "main", "index": 0}]]
+    },
+    "Pipeline B: Onboarding Webhook": {
+      "main": [[{"node": "Extract Account Memo (Onboarding → v2)", "type": "main", "index": 0}]]
+    },
+    "Extract Account Memo (Onboarding → v2)": {
+      "main": [[{"node": "Generate Agent Spec v2", "type": "main", "index": 0}]]
+    },
+    "Generate Agent Spec v2": {
+      "main": [[{"node": "Generate Changelog v1→v2", "type": "main", "index": 0}]]
+    },
+    "Generate Changelog v1→v2": {
+      "main": [[{"node": "Read Changelog", "type": "main", "index": 0}]]
+    },
+    "Read Changelog": {
+      "main": [[{"node": "Respond Onboarding Success", "type": "main", "index": 0}]]
+    },
+    "Batch: Cron / Manual Trigger": {
+      "main": [[{"node": "Run Batch Pipeline", "type": "main", "index": 0}]]
+    },
+    "Run Batch Pipeline": {
+      "main": [[{"node": "Generate All Changelogs", "type": "main", "index": 0}]]
+    },
+    "Generate All Changelogs": {
+      "main": [[{"node": "Log Batch Result", "type": "main", "index": 0}]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [
+    {"name": "clara-answers"},
+    {"name": "pipeline-a"},
+    {"name": "pipeline-b"}
+  ],
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "clara-answers-pipeline"
+  },
+  "pinData": {}
+}

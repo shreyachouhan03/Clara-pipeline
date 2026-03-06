@@ -1,0 +1,11 @@
+Sales Rep: Thanks for taking the time today. Tell me about Guardian Electrical.
+Client: We're a commercial electrical contractor based in Phoenix, Arizona. 
+Sarah Chen speaking. We handle everything from panel upgrades to emergency electrical failures.
+Sales Rep: How are you handling calls currently?
+Client: Badly. We have one receptionist who is overwhelmed. Emergency calls after hours 
+just ring out. We've definitely lost customers because of it.
+Sales Rep: What would qualify as an emergency for your customers?
+Client: Power outage, electrical fire risk, anything sparking or burning smell, 
+total loss of power to a commercial facility.
+Sales Rep: Do you use any field service software?
+Client: Yes, we use ServiceTrade for job management.

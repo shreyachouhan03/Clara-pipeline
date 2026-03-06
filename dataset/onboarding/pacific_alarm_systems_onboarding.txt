@@ -1,0 +1,13 @@
+Onboarding: What are your final business hours?
+Client: Monday through Friday, 8am to 5pm Pacific time.
+Onboarding: Emergency routing procedure?
+Client: All alarm activations go to our central station at 206-555-0133.
+If no answer in 20 seconds, our duty manager Lisa at 206-555-0144.
+Onboarding: You mentioned ServiceTrade evaluation — what's the status?
+Client: We went live last month. Go ahead and create monitoring tickets for emergencies.
+Do not create tickets for scheduled tests.
+Onboarding: Address?
+Client: 2200 First Avenue South, Suite 400, Seattle, WA 98134.
+Onboarding: Transfer failure protocol?
+Client: Tell them our central station has been alerted and a technician will 
+contact them within 10 minutes for verified emergencies.

@@ -1,0 +1,50 @@
+{
+  "account_id": "acme_fire_protection",
+  "company_name": "John Smith from Acme Fire Protection. We",
+  "business_hours": {
+    "days": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday"
+    ],
+    "start": "8am",
+    "end": "5pm",
+    "timezone": "America/Chicago"
+  },
+  "office_address": "1450 Commerce Drive, Dallas",
+  "services_supported": [
+    "sprinkler",
+    "alarm"
+  ],
+  "emergency_definition": [
+    "emergency"
+  ],
+  "emergency_routing_rules": {
+    "primary_contact": "214-555-0198",
+    "order": [],
+    "fallback": null
+  },
+  "non_emergency_routing_rules": {
+    "description": null,
+    "actions": []
+  },
+  "call_transfer_rules": {
+    "timeout_seconds": null,
+    "retries": null,
+    "message_on_fail": null
+  },
+  "integration_constraints": [
+    "never create sprinkler jobs in ServiceTrade automatically"
+  ],
+  "after_hours_flow_summary": null,
+  "office_hours_flow_summary": null,
+  "questions_or_unknowns": [],
+  "notes": "Extracted via rule-based pipeline.",
+  "_extraction_method": "rule_based",
+  "_version": "v2",
+  "_call_type": "onboarding",
+  "_created_at": "2026-03-06T10:54:02.903862Z",
+  "_updated_at": "2026-03-06T10:54:02.906470Z"
+}

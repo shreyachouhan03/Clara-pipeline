@@ -1,0 +1,15 @@
+{
+  "account_id": "acme_fire_protection",
+  "from_version": "v1",
+  "to_version": "v2",
+  "timestamp": "2026-03-06T10:54:02.907492Z",
+  "changes": [
+    "business_hours.start: 'None' -> '8am'",
+    "business_hours.end: 'None' -> '5pm'",
+    "business_hours.timezone: 'America/New_York' -> 'America/Chicago'",
+    "services_supported: '['fire protection', 'sprinkler', 'alarm', 'maintenance', 'monitoring', 'suppression']' -> '['sprinkler', 'alarm']'",
+    "emergency_definition: '['fire alarm', 'emergency']' -> '['emergency']'",
+    "emergency_routing_rules.primary_contact: 'None' -> '214-555-0198'",
+    "integration_constraints: '[]' -> '['never create sprinkler jobs in ServiceTrade automatically']'"
+  ]
+}

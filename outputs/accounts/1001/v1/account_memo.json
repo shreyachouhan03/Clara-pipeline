@@ -1,0 +1,52 @@
+{
+  "account_id": "1001",
+  "company_name": "Acme Fire Protection",
+  "business_hours": {
+    "days": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday"
+    ],
+    "start": null,
+    "end": null,
+    "timezone": "America/New_York"
+  },
+  "office_address": "1450 Commerce Drive, Dallas",
+  "services_supported": [
+    "fire protection",
+    "sprinkler",
+    "alarm",
+    "maintenance",
+    "monitoring",
+    "suppression"
+  ],
+  "emergency_definition": [
+    "fire alarm",
+    "emergency"
+  ],
+  "emergency_routing_rules": {
+    "primary_contact": null,
+    "order": [],
+    "fallback": null
+  },
+  "non_emergency_routing_rules": {
+    "description": null,
+    "actions": []
+  },
+  "call_transfer_rules": {
+    "timeout_seconds": null,
+    "retries": null,
+    "message_on_fail": null
+  },
+  "integration_constraints": [],
+  "after_hours_flow_summary": null,
+  "office_hours_flow_summary": null,
+  "questions_or_unknowns": [],
+  "notes": "Extracted via rule-based fallback. LLM not available.",
+  "_extraction_method": "rule_based",
+  "_version": "v1",
+  "_call_type": "demo",
+  "_created_at": "2026-03-06T10:24:41.924113Z"
+}

@@ -1,0 +1,11 @@
+Sales Rep: Welcome! Who am I speaking with?
+Client: This is David Park, operations manager at Metro HVAC Services in Chicago.
+Sales Rep: What services do you offer?
+Client: Commercial HVAC installation, maintenance contracts, emergency repair, 
+and refrigeration systems for restaurants and grocery stores.
+Sales Rep: What's driving your interest in AI answering?
+Client: We have 24/7 emergency coverage for our refrigeration clients. 
+A freezer failure at a grocery store is a real emergency — thousands in inventory at risk.
+Sales Rep: So emergencies would be refrigeration failures?
+Client: Yes, plus HVAC complete failures in summer or winter when it's life-safety.
+Heating failure below zero, cooling failure above 95 degrees.

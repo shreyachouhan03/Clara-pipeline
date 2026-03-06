@@ -1,0 +1,14 @@
+{
+  "account_id": "metro_hvac_services",
+  "from_version": "v1",
+  "to_version": "v2",
+  "timestamp": "2026-03-06T10:54:02.916111Z",
+  "changes": [
+    "business_hours.days: 'None' -> '['Monday', 'Saturday']'",
+    "business_hours.start: 'None' -> '7am'",
+    "business_hours.end: 'None' -> '7pm'",
+    "services_supported: '['hvac', 'maintenance']' -> '['hvac', 'inspection', 'maintenance']'",
+    "emergency_routing_rules.primary_contact: 'None' -> '312-555-0155'",
+    "integration_constraints: '[]' -> '[\"Don't schedule inspections automatically\"]'"
+  ]
+}

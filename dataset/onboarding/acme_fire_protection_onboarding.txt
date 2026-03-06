@@ -1,0 +1,12 @@
+Onboarding Specialist: Let's finalize your Clara configuration. 
+First, what are your exact business hours?
+Client: Monday through Friday, 8am to 5pm Central time.
+Onboarding: And the after-hours emergency contact?
+Client: Call our dispatch line at 214-555-0198. If no answer in 30 seconds, try Mike at 214-555-0147.
+Onboarding: Any integration constraints we should know about?
+Client: Yes — never create sprinkler jobs in ServiceTrade automatically. 
+Those need human review first. Alarm jobs are fine to auto-create.
+Onboarding: What should Clara say if the transfer fails completely?
+Client: Tell them we're paging our on-call technician and they'll be called back within 15 minutes.
+Onboarding: Perfect. Anything else?
+Client: Non-emergency after hours — just take a message, we'll call back next business day.

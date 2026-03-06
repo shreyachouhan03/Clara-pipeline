@@ -1,0 +1,13 @@
+Onboarding: Let's lock in the details. Business hours?
+Client: Monday through Saturday, 7am to 7pm Central time.
+Onboarding: Emergency contacts?
+Client: Our 24/7 dispatch is 312-555-0155. That's the primary for all emergencies.
+If no answer within 30 seconds, call our emergency cell pool at 312-555-0177.
+Onboarding: For the refrigeration emergencies, what should Clara collect?
+Client: Name, number, address, and specifically ask what type of equipment failed 
+and the current temperature reading if they have it.
+Onboarding: What about non-emergency after hours?
+Client: Standard HVAC maintenance requests — take a message for next business day.
+But refrigeration issues after hours always get treated as emergency regardless.
+Onboarding: Any no-gos?
+Client: Don't schedule inspections automatically. All scheduling goes through our ops team.

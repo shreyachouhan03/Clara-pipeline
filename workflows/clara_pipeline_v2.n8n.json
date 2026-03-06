@@ -1,0 +1,194 @@
+{
+  "name": "Clara Answers - Demo + Onboarding Pipeline",
+  "nodes": [
+    {
+      "id": "batch-trigger",
+      "name": "Batch: Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        400
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "batch-run",
+      "name": "Run Batch Pipeline",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [
+        500,
+        400
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://python-api:8000/batch",
+        "sendBody": true,
+        "contentType": "json",
+        "body": "{\"dataset_dir\": \"/app/dataset\"}",
+        "options": {
+          "timeout": 300000
+        }
+      }
+    },
+    {
+      "id": "demo-webhook",
+      "name": "Pipeline A: Demo Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [
+        240,
+        200
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "clara/demo",
+        "responseMode": "responseNode"
+      }
+    },
+    {
+      "id": "demo-run",
+      "name": "Process Demo Call",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [
+        500,
+        200
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://python-api:8000/demo",
+        "sendBody": true,
+        "contentType": "json",
+        "body": "={\"account_id\": \"{{ $json.account_id }}\", \"transcript_path\": \"{{ $json.transcript_path }}\"}",
+        "options": {
+          "timeout": 120000
+        }
+      }
+    },
+    {
+      "id": "demo-respond",
+      "name": "Respond Demo",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        760,
+        200
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json) }}"
+      }
+    },
+    {
+      "id": "onboarding-webhook",
+      "name": "Pipeline B: Onboarding Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [
+        240,
+        600
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "clara/onboarding",
+        "responseMode": "responseNode"
+      }
+    },
+    {
+      "id": "onboarding-run",
+      "name": "Process Onboarding Call",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [
+        500,
+        600
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://python-api:8000/onboarding",
+        "sendBody": true,
+        "contentType": "json",
+        "body": "={\"account_id\": \"{{ $json.account_id }}\", \"transcript_path\": \"{{ $json.transcript_path }}\"}",
+        "options": {
+          "timeout": 120000
+        }
+      }
+    },
+    {
+      "id": "onboarding-respond",
+      "name": "Respond Onboarding",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        760,
+        600
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json) }}"
+      }
+    }
+  ],
+  "connections": {
+    "Batch: Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Run Batch Pipeline",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pipeline A: Demo Webhook": {
+      "main": [
+        [
+          {
+            "node": "Process Demo Call",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process Demo Call": {
+      "main": [
+        [
+          {
+            "node": "Respond Demo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pipeline B: Onboarding Webhook": {
+      "main": [
+        [
+          {
+            "node": "Process Onboarding Call",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process Onboarding Call": {
+      "main": [
+        [
+          {
+            "node": "Respond Onboarding",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

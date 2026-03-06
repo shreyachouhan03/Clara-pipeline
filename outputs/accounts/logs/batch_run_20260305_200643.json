@@ -1,0 +1,39 @@
+{
+  "run_id": "20260305_200643",
+  "timestamp": "2026-03-05T20:06:43.977484Z",
+  "total": 5,
+  "success": 5,
+  "errors": 0,
+  "results": [
+    {
+      "account_id": "acme_fire_protection",
+      "demo_status": "success",
+      "onboarding_status": "success",
+      "errors": []
+    },
+    {
+      "account_id": "guardian_electrical",
+      "demo_status": "success",
+      "onboarding_status": "success",
+      "errors": []
+    },
+    {
+      "account_id": "metro_hvac_services",
+      "demo_status": "success",
+      "onboarding_status": "success",
+      "errors": []
+    },
+    {
+      "account_id": "pacific_alarm_systems",
+      "demo_status": "success",
+      "onboarding_status": "success",
+      "errors": []
+    },
+    {
+      "account_id": "sunbelt_fire_suppression",
+      "demo_status": "success",
+      "onboarding_status": "success",
+      "errors": []
+    }
+  ]
+}

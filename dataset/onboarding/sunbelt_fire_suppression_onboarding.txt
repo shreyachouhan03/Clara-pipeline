@@ -1,0 +1,15 @@
+Onboarding: Let's finalize Sunbelt's configuration. Business hours?
+Client: Monday through Friday, 7:30am to 5:30pm Eastern time.
+Onboarding: Emergency contact chain?
+Client: Call our service hotline first: 404-555-0122.
+Backup is our senior tech Robert at 404-555-0188.
+Final escalation to me, Lisa, at 404-555-0199.
+Onboarding: What's the timeout between each escalation attempt?
+Client: Try each number for 30 seconds before moving to the next.
+Onboarding: ServiceTrade usage?
+Client: Yes, we're fully on ServiceTrade. Create suppression emergency jobs automatically.
+For Ansul maintenance requests — do not auto-create, those need proper scoping.
+Onboarding: Address?
+Client: 3400 Peachtree Road NE, Atlanta, GA 30326.
+Onboarding: After-hours non-emergency?
+Client: Take name, number, system type, and tell them we'll call back first thing morning.

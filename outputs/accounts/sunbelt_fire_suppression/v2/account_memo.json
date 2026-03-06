@@ -1,0 +1,50 @@
+{
+  "account_id": "sunbelt_fire_suppression",
+  "company_name": null,
+  "business_hours": {
+    "days": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday"
+    ],
+    "start": "7:30am",
+    "end": "5:30pm",
+    "timezone": "America/New_York"
+  },
+  "office_address": "3400 Peachtree Road NE, Atlanta",
+  "services_supported": [
+    "maintenance",
+    "suppression"
+  ],
+  "emergency_definition": [
+    "emergency"
+  ],
+  "emergency_routing_rules": {
+    "primary_contact": "404-555-0122",
+    "order": [],
+    "fallback": null
+  },
+  "non_emergency_routing_rules": {
+    "description": null,
+    "actions": []
+  },
+  "call_transfer_rules": {
+    "timeout_seconds": null,
+    "retries": null,
+    "message_on_fail": null
+  },
+  "integration_constraints": [
+    "do not auto-create, those need proper scoping"
+  ],
+  "after_hours_flow_summary": null,
+  "office_hours_flow_summary": null,
+  "questions_or_unknowns": [],
+  "notes": "Extracted via rule-based pipeline.",
+  "_extraction_method": "rule_based",
+  "_version": "v2",
+  "_call_type": "onboarding",
+  "_created_at": "2026-03-06T10:54:02.921122Z",
+  "_updated_at": "2026-03-06T10:54:02.922798Z"
+}
